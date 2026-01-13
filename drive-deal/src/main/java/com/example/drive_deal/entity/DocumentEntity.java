@@ -37,6 +37,16 @@ public class DocumentEntity {
     
     @Column(nullable = false)
     private LocalDateTime generatedAt = LocalDateTime.now();
+
+    @Column(name = "file_size")
+    private Long fileSize;
+
+    @Column(name = "mime_type")
+    private String mimeType;
+
+    @Lob
+    @Column(name = "binary_content", columnDefinition = "LONGBLOB")
+    private byte[] binaryContent;
     
     private String fileName;
     private String filePath; // Chemin vers le fichier PDF si généré

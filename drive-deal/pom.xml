@@ -24,6 +24,7 @@
         <mapstruct.version>1.5.5.Final</mapstruct.version>
         <lombok.version>1.18.30</lombok.version>
         <mysql.version>8.0.33</mysql.version>
+        <openpdf.version>1.3.30</openpdf.version>
     </properties>
     
     <dependencies>
@@ -86,7 +87,7 @@
             <version>${springdoc.version}</version>
         </dependency>
 
-		        <!-- Devtools -->
+        <!-- Devtools -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-devtools</artifactId>
@@ -100,12 +101,11 @@
             <scope>test</scope>
         </dependency>
         
-        <!-- ========== PDF GENERATION ========== -->
+        <!-- ========== PDF GENERATION (OpenPDF - remplace iText) ========== -->
         <dependency>
-            <groupId>com.itextpdf</groupId>
-            <artifactId>itext7-core</artifactId>
-            <version>7.2.5</version>
-            <type>pom</type>
+            <groupId>com.github.librepdf</groupId>
+            <artifactId>openpdf</artifactId>
+            <version>${openpdf.version}</version>
         </dependency>
         
         <!-- ========== CACHE ========== -->
