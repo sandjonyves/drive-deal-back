@@ -36,69 +36,107 @@ public class DocumentBundleTemplate {
         loadTemplates();
     }
     
-    // Chargement des templates
-    private void loadTemplates() {
-        templates.put(DocumentType.REGISTRATION_REQUEST, 
-            new DocumentTemplate(
-                DocumentType.REGISTRATION_REQUEST,
-                "Demande d'Immatriculation",
-                """
-                <!DOCTYPE html>
-                <html>
-                <head><title>Demande d'Immatriculation</title></head>
-                <body>
-                    <h1>Demande d'Immatriculation</h1>
-                    <p><strong>Client:</strong> {{client_name}}</p>
-                    <p><strong>Adresse:</strong> {{client_address}}</p>
-                    <p><strong>Véhicule:</strong> {{vehicle_model}}</p>
-                    <p><strong>VIN:</strong> {{vehicle_vin}}</p>
-                    <p><strong>Date:</strong> {{registration_date}}</p>
-                </body>
-                </html>
-                """
-            ));
-        
-        templates.put(DocumentType.TRANSFER_CERTIFICATE,
-            new DocumentTemplate(
-                DocumentType.TRANSFER_CERTIFICATE,
-                "Certificat de Cession",
-                """
-                <!DOCTYPE html>
-                <html>
-                <head><title>Certificat de Cession</title></head>
-                <body>
-                    <h1>Certificat de Cession de Véhicule</h1>
-                    <p><strong>Vendeur:</strong> {{seller_name}}</p>
-                    <p><strong>Acheteur:</strong> {{buyer_name}}</p>
-                    <p><strong>Détails du véhicule:</strong> {{vehicle_details}}</p>
-                    <p><strong>Prix de vente:</strong> {{sale_price}} €</p>
-                    <p><strong>Date de vente:</strong> {{sale_date}}</p>
-                </body>
-                </html>
-                """
-            ));
-        
-        templates.put(DocumentType.ORDER_FORM,
-            new DocumentTemplate(
-                DocumentType.ORDER_FORM,
-                "Bon de Commande",
-                """
-                <!DOCTYPE html>
-                <html>
-                <head><title>Bon de Commande</title></head>
-                <body>
-                    <h1>Bon de Commande DriveDeal</h1>
-                    <p><strong>N° Commande:</strong> {{order_id}}</p>
-                    <p><strong>Client:</strong> {{client_info}}</p>
-                    <p><strong>Véhicules commandés:</strong></p>
-                    {{vehicle_list}}
-                    <p><strong>Montant total:</strong> {{total_amount}} €</p>
-                    <p><strong>Date de commande:</strong> {{order_date}}</p>
-                </body>
-                </html>
-                """
-            ));
-    }
+private void loadTemplates() {
+    templates.put(DocumentType.REGISTRATION_REQUEST, 
+        new DocumentTemplate(
+            DocumentType.REGISTRATION_REQUEST,
+            "Demande d'Immatriculation",
+            """
+            <!DOCTYPE html>
+            <html>
+            <head><title>Demande d'Immatriculation</title></head>
+            <body>
+                <h1>Demande d'Immatriculation</h1>
+                <p><strong>Client:</strong> {{client_name}}</p>
+                <p><strong>Adresse:</strong> {{client_address}}</p>
+                <p><strong>Véhicule:</strong> {{vehicle_model}}</p>
+                <p><strong>VIN:</strong> {{vehicle_vin}}</p>
+                <p><strong>Date:</strong> {{registration_date}}</p>
+                {{vehicle_type}}
+                {{engine_power}}
+                {{co2_emissions}}
+                {{requires_license}}
+                {{max_speed}}
+                {{has_top_case}}
+            </body>
+            </html>
+            """
+        ));
+    
+    templates.put(DocumentType.TRANSFER_CERTIFICATE,
+        new DocumentTemplate(
+            DocumentType.TRANSFER_CERTIFICATE,
+            "Certificat de Cession",
+            """
+            <!DOCTYPE html>
+            <html>
+            <head><title>Certificat de Cession</title></head>
+            <body>
+                <h1>Certificat de Cession de Véhicule</h1>
+                <p><strong>Vendeur:</strong> {{seller_name}}</p>
+                <p><strong>Acheteur:</strong> {{buyer_name}}</p>
+                <p><strong>Détails du véhicule:</strong> {{vehicle_details}}</p>
+                <p><strong>Prix de vente:</strong> {{sale_price}} €</p>
+                <p><strong>Date de vente:</strong> {{sale_date}}</p>
+                {{vehicle_category}}
+                {{first_registration}}
+                {{requires_helmet}}
+                {{doors}}
+                {{has_sunroof}}
+            </body>
+            </html>
+            """
+        ));
+    
+    templates.put(DocumentType.ORDER_FORM,
+        new DocumentTemplate(
+            DocumentType.ORDER_FORM,
+            "Bon de Commande",
+            """
+            <!DOCTYPE html>
+            <html>
+            <head><title>Bon de Commande</title></head>
+            <body>
+                <h1>Bon de Commande DriveDeal</h1>
+                <p><strong>N° Commande:</strong> {{order_id}}</p>
+                <p><strong>Client:</strong> {{client_info}}</p>
+                <p><strong>Véhicules commandés:</strong></p>
+                {{vehicle_list}}
+                <p><strong>Montant total:</strong> {{total_amount}} €</p>
+                <p><strong>Date de commande:</strong> {{order_date}}</p>
+                {{vehicle_category}}
+                {{helmet_included}}
+            </body>
+            </html>
+            """
+        ));
+    
+    // AJOUT DU TEMPLATE INVOICE MANQUANT
+    templates.put(DocumentType.INVOICE,
+        new DocumentTemplate(
+            DocumentType.INVOICE,
+            "Facture",
+            """
+            <!DOCTYPE html>
+            <html>
+            <head><title>Facture</title></head>
+            <body>
+                <h1>Facture DriveDeal</h1>
+                <p><strong>Type:</strong> {{document_type}}</p>
+                <p><strong>N° Facture:</strong> {{invoice_number}}</p>
+                <p><strong>Client:</strong> {{billing_info}}</p>
+                <p><strong>Date:</strong> {{invoice_date}}</p>
+                <h3>Détails des articles:</h3>
+                {{items_table}}
+                <p><strong>Sous-total:</strong> {{subtotal}} €</p>
+                <p><strong>TVA ({{tax_rate}}):</strong> {{taxes}} €</p>
+                <h3><strong>Total à payer:</strong> {{total}} €</h3>
+                <p><strong>Mode de paiement:</strong> {{payment_method}}</p>
+            </body>
+            </html>
+            """
+        ));
+}
     
     // Méthodes d'accès
     public DocumentTemplate getTemplate(DocumentType type) {
