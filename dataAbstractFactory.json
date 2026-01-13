@@ -1,0 +1,135 @@
+{
+  "baseUrl": "http://localhost:8080/api/v1/vehicles",
+  "requests": [
+    {
+      "name": "Créer un véhicule essence (Automobile)",
+      "method": "POST",
+      "endpoint": "/",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "model": "Clio",
+        "brand": "Renault",
+        "price": 18900.0,
+        "year": 2023,
+        "energyType": "GASOLINE",
+        "vehicleType": "AUTOMOBILE",
+        "stockQuantity": 15,
+        "doors": 5,
+        "transmission": "Manual",
+        "hasAirConditioning": true
+      },
+      "expectedResponse": {
+        "status": 201,
+        "body": {
+          "id": 1,
+          "model": "Clio",
+          "brand": "Renault",
+          "price": 18900.0,
+          "year": 2023,
+          "energyType": "GASOLINE",
+          "vehicleType": "AUTOMOBILE",
+          "stockQuantity": 15,
+          "description": "Renault Clio (2023) - 5 doors, Manual transmission",
+          "doors": 5,
+          "transmission": "Manual",
+          "hasAirConditioning": true,
+          "engineCapacity": null,
+          "hasTopCase": null,
+          "suspensionType": null
+        }
+      }
+    },
+    {
+      "name": "Créer un scooter électrique",
+      "method": "POST",
+      "endpoint": "/",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "model": "e-Max",
+        "brand": "Peugeot",
+        "price": 4200.0,
+        "year": 2024,
+        "energyType": "ELECTRIC",
+        "vehicleType": "SCOOTER",
+        "stockQuantity": 8,
+        "engineCapacity": 0,
+        "hasTopCase": false,
+        "suspensionType": "Monoshock"
+      },
+      "expectedResponse": {
+        "status": 201,
+        "body": {
+          "id": 2,
+          "model": "e-Max",
+          "brand": "Peugeot",
+          "price": 4200.0,
+          "year": 2024,
+          "energyType": "ELECTRIC",
+          "vehicleType": "SCOOTER",
+          "stockQuantity": 8,
+          "description": "Peugeot e-Max (2024) - 0cc, Monoshock suspension",
+          "doors": null,
+          "transmission": null,
+          "hasAirConditioning": null,
+          "engineCapacity": 0,
+          "hasTopCase": false,
+          "suspensionType": "Monoshock"
+        }
+      }
+    },
+    {
+      "name": "Créer une voiture électrique",
+      "method": "POST",
+      "endpoint": "/",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "model": "Model 3",
+        "brand": "Tesla",
+        "price": 42900.0,
+        "year": 2024,
+        "energyType": "ELECTRIC",
+        "vehicleType": "AUTOMOBILE",
+        "stockQuantity": 5,
+        "doors": 4,
+        "transmission": "Automatic",
+        "hasAirConditioning": true
+      }
+    },
+    {
+      "name": "Récupérer tous les véhicules",
+      "method": "GET",
+      "endpoint": "/"
+    },
+    {
+      "name": "Récupérer par type d'énergie",
+      "method": "GET",
+      "endpoint": "/energy/ELECTRIC"
+    },
+    {
+      "name": "Récupérer par type de véhicule",
+      "method": "GET",
+      "endpoint": "/type/AUTOMOBILE"
+    },
+    {
+      "name": "Récupérer un véhicule spécifique",
+      "method": "GET",
+      "endpoint": "/1"
+    },
+    {
+      "name": "Mettre à jour le stock",
+      "method": "PATCH",
+      "endpoint": "/1/stock?stock=20"
+    },
+    {
+      "name": "Supprimer un véhicule",
+      "method": "DELETE",
+      "endpoint": "/2"
+    }
+  ]
+}
