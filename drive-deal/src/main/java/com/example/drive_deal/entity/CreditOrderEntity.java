@@ -25,8 +25,8 @@ public class CreditOrderEntity extends OrderEntity {
     
     // Calcul avec intérêts (CORRIGÉ)
     @Override
-    public void calculateTotal() {
-        super.calculateTotal(); // Calcule le total de base
+    public void calculateSubtotal() {
+        super.calculateSubtotal(); // Calcule le total de base
         
         if (Boolean.TRUE.equals(approved)) {
             BigDecimal monthlyRate = BigDecimal.valueOf(interestRate / 12 / 100);

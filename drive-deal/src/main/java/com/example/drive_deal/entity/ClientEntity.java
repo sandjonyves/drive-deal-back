@@ -26,6 +26,7 @@ public abstract class ClientEntity {
     private String phone;
     private String address;
 
+    
     @OneToMany(mappedBy = "client", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private Set<SubscriptionEntity> subscriptions = new HashSet<>();
 
@@ -35,6 +36,10 @@ public abstract class ClientEntity {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "parent_company_id")
     private CompanyClientEntity parentCompany;
+
+    @OneToOne(cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id", nullable = false)
+    private User user; 
 
     /* =====================
        MÉTHODE MÉTIER

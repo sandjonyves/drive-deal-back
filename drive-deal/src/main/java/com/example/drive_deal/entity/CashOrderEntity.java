@@ -18,8 +18,8 @@ public class CashOrderEntity extends OrderEntity {
     
     // Recalcul avec discount (CORRIGÉ)
     @Override
-    public void calculateTotal() {
-        super.calculateTotal();
+    public void calculateSubtotal() {
+        super.calculateSubtotal();
         BigDecimal discountAmount = getTotalAmount()
             .multiply(cashDiscount.divide(BigDecimal.valueOf(100)));
         setTotalAmount(getTotalAmount().subtract(discountAmount));

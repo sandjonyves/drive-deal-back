@@ -51,7 +51,7 @@ public class CashOrder implements Order {
     
     @Override
     public void calculateTotal() {
-        entity.calculateTotal();
+        entity.calculateSubtotal();
     }
     
     @Override

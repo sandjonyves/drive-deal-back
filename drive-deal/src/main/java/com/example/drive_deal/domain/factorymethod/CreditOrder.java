@@ -51,7 +51,7 @@ public class CreditOrder implements Order {
     
     @Override
     public void calculateTotal() {
-        entity.calculateTotal();
+        entity.calculateSubtotal();
     }
     
     @Override

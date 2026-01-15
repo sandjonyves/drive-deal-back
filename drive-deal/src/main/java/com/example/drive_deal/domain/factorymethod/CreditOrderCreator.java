@@ -46,7 +46,7 @@ public class CreditOrderCreator extends OrderCreator {
         // Appliquer le discount flotte pour les sociétés
         if (client instanceof CompanyClientEntity) {
             // Logique de discount composite
-            order.calculateTotal();
+            order.calculateSubtotal();
         }
         
         return new CreditOrder(order, orderItems);

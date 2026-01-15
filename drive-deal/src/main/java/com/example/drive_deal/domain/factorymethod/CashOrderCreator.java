@@ -44,7 +44,7 @@ public class CashOrderCreator extends OrderCreator {
             orderItems.add(new OrderItemAdapter(item));
         }
         
-        order.calculateTotal();
+        order.calculateSubtotal();
         return new CashOrder(order, orderItems);
     }
     

@@ -13,14 +13,12 @@ public class CompanyClientEntity extends ClientEntity {
     private String companyId; // SIRET / Tax ID
     private String vatNumber;
     
-    @OneToMany(mappedBy = "parentCompany", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-    private List<ClientEntity> subsidiaries = new ArrayList<>();
-    
+   @OneToMany(mappedBy = "parentCompany", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    private List<CompanyClientEntity> subsidiaries = new ArrayList<>();
+        
     // Méthode helper pour ajouter une filiale
-    public void addSubsidiary(ClientEntity subsidiary) {
-        if (subsidiary instanceof CompanyClientEntity) {
-            ((CompanyClientEntity) subsidiary).setParentCompany(this);
-        }
+    public void addSubsidiary(CompanyClientEntity subsidiary) {
+        subsidiary.setParentCompany(this);
         this.subsidiaries.add(subsidiary);
     }
 }

@@ -127,7 +127,7 @@ public class OrderService {
         CreditOrderEntity creditOrder = (CreditOrderEntity) order;
         creditOrder.setApproved(true);
         creditOrder.setCreditStatus(CreditOrderEntity.CreditStatus.APPROVED);
-        creditOrder.calculateTotal(); // Recalculer avec intérêts
+        creditOrder.calculateSubtotal(); // Recalculer avec intérêts
         
         OrderEntity updated = orderRepository.save(creditOrder);
         return mapToResponseDTO(updated);
